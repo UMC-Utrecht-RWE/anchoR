@@ -23,7 +23,8 @@ episode_windows(
 
 - start_episode, end_episode:
 
-  The episode's own bounds (single Dates).
+  The episode's own bounds: Dates, one value per episode. Several
+  episodes can be passed at once when they share the same offsets.
 
 - before_start_offset, after_start_offset:
 
@@ -35,7 +36,9 @@ episode_windows(
 
 ## Value
 
-A data.table with one or more rows of `window_start`/`window_end`.
+A data.table of `window_start`/`window_end`: one block of rows per
+region (start border, end border, shared window, in that order, each
+only when it applies), with one row per episode in each block.
 
 ## Details
 

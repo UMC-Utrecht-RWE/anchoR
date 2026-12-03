@@ -51,7 +51,7 @@ Four workflows run on every push/PR to `main`/`dev`:
 | `testthat.yaml` | `devtools::test(stop_on_failure = TRUE)` | ubuntu, macOS, **Windows** each on R release |
 | `r_cmd_check.yaml` | full `R CMD check`, warnings treated as failures | ubuntu (release + oldrel-1), macOS, **Windows** |
 | `code_quality.yaml` | [`lintr::lint_package()`](https://lintr.r-lib.org/reference/lint.html) and `styler::style_pkg(dry = "on")` | ubuntu only |
-| `test_coverage.yaml` | [`covr::package_coverage()`](http://covr.r-lib.org/reference/package_coverage.md), fails under 55% | ubuntu only |
+| `test_coverage.yaml` | `covr::package_coverage()`, fails under 55% | ubuntu only |
 
 **The Windows leg matters more than it might look.** Because
 `.gitignore`/local dev environments are usually macOS or Linux,

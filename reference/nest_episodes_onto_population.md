@@ -1,8 +1,10 @@
 # Combine the Episodes table onto Population, one list-column per person
 
 Each population row gets its own person's episodes as a small
-`data.table(start_episode, end_episode)`, forming a '3D structure' so
-the. Persons with no episodes get a zero-row table rather than `NULL`.
+`data.table(start_episode, end_episode)`, in their original order.
+Persons with no episodes get a zero-row table rather than `NULL`. Rows
+of the same person share one table, so nothing downstream may modify it
+in place.
 
 ## Usage
 

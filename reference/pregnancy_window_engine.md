@@ -51,9 +51,17 @@ directly; the border offsets and the two capping flags are not used.
 Regardless of `episode_select`, every candidate window is then clipped
 to that same
 `[anchor_start_col + anchor_start_offset, anchor_end_col + anchor_end_offset]`
-boundary via
-[`clip_to_anchor_bounds()`](https://umc-utrecht-rwe.github.io/anchoR/reference/clip_to_anchor_bounds.md)
-– for `"OUTSIDE_ALL"` this is a no-op (the gaps are already computed
-inside that range), for the other three it's what makes
-`anchor_start_offset`/ `anchor_end_offset` a hard,
-constructor-independent time boundary.
+boundary – for `"OUTSIDE_ALL"` this is a no-op (the gaps are already
+computed inside that range), for the other three it's what makes
+`anchor_start_offset`/`anchor_end_offset` a hard,
+constructor-independent time boundary. Each side only applies when its
+offset is not `NA`; a window entirely outside the boundary comes out
+with `window_start > window_end`, left for
+[`finalize_windows()`](https://umc-utrecht-rwe.github.io/anchoR/reference/finalize_windows.md)
+to mark invalid.
+
+Output rows follow `window_dt`'s row order; within a row, current
+episodes come before prior ones, then episodes in their original order,
+then regions in
+[`episode_windows()`](https://umc-utrecht-rwe.github.io/anchoR/reference/episode_windows.md)
+order.

@@ -95,9 +95,7 @@
   the new border-offset formula for turning a selected episode into one
   or more windows. Six new metadata columns replace everything the
   removed columns used to do: `anchor_start_offset`/`anchor_end_offset`
-  (see
-  [`clip_to_anchor_bounds()`](https://umc-utrecht-rwe.github.io/anchoR/reference/clip_to_anchor_bounds.md)
-  below) and two offset pairs,
+  (see `clip_to_anchor_bounds()` below) and two offset pairs,
   `before_start_episode_offset`/`after_start_episode_offset` and
   `before_end_episode_offset`/`after_end_episode_offset`, each relative
   to the selected episode’s own start/end. `before_start_episode_offset`
@@ -120,8 +118,8 @@
   episode’s own unshifted span. See
   `documentation/definitions/Episode-Based Window Engine.md` for the
   complete rule and worked examples.
-- [`clip_to_anchor_bounds()`](https://umc-utrecht-rwe.github.io/anchoR/reference/clip_to_anchor_bounds.md):
-  `anchor_start_offset`/`anchor_end_offset` are a hard boundary,
+- `clip_to_anchor_bounds()`: `anchor_start_offset`/`anchor_end_offset`
+  are a hard boundary,
   `[anchor_start_col + anchor_start_offset, anchor_end_col + anchor_end_offset]`,
   applied to **every** episode-based constructor’s output, not just
   `outside_all_pregnancy`’s search range. Each side clips independently
